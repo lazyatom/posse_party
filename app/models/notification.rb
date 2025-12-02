@@ -1,10 +1,9 @@
 class Notification < ApplicationRecord
-  SEVERITIES = %w[info warn success danger].freeze
-
   belongs_to :user
 
+  enum :severity, %i(info warn success danger)
+
   validates :title, presence: true
-  validates :severity, presence: true, inclusion: {in: SEVERITIES}
   validates :text, presence: true
 
   def self.search(q)

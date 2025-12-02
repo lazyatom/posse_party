@@ -4,28 +4,9 @@ class Crosspost < ApplicationRecord
   has_one :user, through: :account
   has_one :feed, through: :post
 
+  enum :status, %i(ready skipped wip published failed)
+
   validates :post_id, uniqueness: {scope: :account_id}
-  validates :status, inclusion: {in: %w[ready skipped wip published failed]}, presence: true
-
-  def ready?
-    status == "ready"
-  end
-
-  def wip?
-    status == "wip"
-  end
-
-  def skipped?
-    status == "skipped"
-  end
-
-  def published?
-    status == "published"
-  end
-
-  def failed?
-    status == "failed"
-  end
 
   def notification_label
     account.notification_label

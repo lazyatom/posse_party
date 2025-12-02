@@ -8,12 +8,7 @@ class Notifications::CreatesNotification
   private
 
   def coerce_severity(severity)
-    str = severity.to_s
-    if Notification::SEVERITIES.include?(str)
-      str
-    else
-      "info"
-    end
+    Notification.severities[severity] || "info"
   end
 
   def normalize_refs(refs)

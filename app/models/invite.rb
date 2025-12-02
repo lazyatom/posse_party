@@ -1,6 +1,4 @@
 class Invite < ApplicationRecord
-  STATUSES = %w[open accepted].freeze
-
   belongs_to :invited_by, class_name: "User"
   belongs_to :received_by, class_name: "User", optional: true
 
@@ -11,21 +9,14 @@ class Invite < ApplicationRecord
   before_validation :ensure_status
   before_validation :ensure_token
 
+  enum :status, %i(open accepted)
+
   validates :email, presence: true, format: {with: URI::MailTo::EMAIL_REGEXP}, if: :open?
   validates :email, absence: true, if: :accepted?
   validates :email, uniqueness: {case_sensitive: true, if: :open?}
-  validates :status, inclusion: {in: STATUSES}
   validate :email_not_taken_when_open
   validate :received_by_matches_status
   validate :invited_by_must_be_admin
-
-  def open?
-    status == "open"
-  end
-
-  def accepted?
-    status == "accepted"
-  end
 
   def accept!(recipient)
     return unless open?
